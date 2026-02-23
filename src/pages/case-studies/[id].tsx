@@ -1,9 +1,9 @@
 import { GetStaticPaths, GetStaticProps } from 'next';
 import { getContentData, getAllContentIds } from '../../lib/content';
-import marked from 'marked';
+import { marked } from 'marked';
 
 export default function CaseStudyPost({ postData }: { postData: any }) {
-  const contentHtml = marked(postData.content);
+  const contentHtml = marked.parse(postData.content);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
