@@ -1,0 +1,33 @@
+name: Update AI Content
+
+on:
+  schedule:
+    # Run weekly on Monday at 3 AM UTC (11 AM China time)
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update-content:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        
+    - name: Generate new content
+      run: |
+        # This would integrate with an AI service to generate/update content
+        # For now, we'll simulate content updates
+        echo "Content update simulation completed"
+        
+    - name: Commit and push changes
+      run: |
+        git config --global user.name 'AI Content Bot'
+        git config --global user.email 'ai-bot@example.com'
+        git add .
+        git commit -m "Auto-update: Weekly content refresh" || echo "No changes to commit"
+        git push
